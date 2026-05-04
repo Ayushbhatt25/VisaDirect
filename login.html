@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | VisaDirect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0d1f3c;
+      --ink2: #0e2447;
+      --navy: #0d1f3c;
+      --teal: #1a7a6e;
+      --teal2: #22a896;
+      --gold: #f5a100;
+      --gold2: #ffb830;
+      --cream: #eef2f8;
+      --white: #ffffff;
+      --border: rgba(255,255,255,0.07);
+      --text-muted: rgba(255,255,255,0.52);
+
+      /* Toggle */
+      --toggle-track-bg: #2a4a7a;
+      --toggle-track-checked: #1a4a3a;
+    }
+
+    /* ─── Dark theme overrides ─── */
+    [data-theme="dark"] {
+      --ink: #e2eaf5;
+      --ink2: #1e293b;
+      --navy: #e2eaf5;
+      --teal: #1a7a6e;
+      --teal2: #22a896;
+      --gold: #f5a100;
+      --gold2: #ffb830;
+      --cream: #0d1420;
+      --white: #111827;
+      --border: rgba(255,255,255,0.08);
+      --text-muted: rgba(180,205,240,0.5);
+
+      --toggle-track-bg: #1a3a6a;
+      --toggle-track-checked: #0f3028;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
+
+    /* ── TOPBAR ── */
+    .topbar{background:rgba(13,31,60,0.97);border-bottom:1px solid var(--border);padding:9px 0;backdrop-filter:blur(16px);position:relative;z-index:200;}
+    .topbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;}
+    .topbar-links{display:flex;align-items:center;gap:24px;}
+    .topbar-link{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.5);font-size:0.72rem;text-decoration:none;transition:color 0.2s;}
+    .topbar-link:hover{color:var(--gold2);}
+    .topbar-link svg{width:13px;height:13px;flex-shrink:0;}
+    .topbar-right{display:flex;align-items:center;gap:16px;}
+    .btn-topbar-ghost{font-size:0.72rem;color:rgba(255,255,255,0.5);text-decoration:none;padding:6px 14px;border:1px solid rgba(255,255,255,0.12);border-radius:40px;transition:all 0.2s;}
+    .btn-topbar-ghost:hover{color:var(--gold2);border-color:rgba(245,161,0,0.3);}
+    .btn-topbar-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-size:0.72rem;font-weight:700;padding:7px 18px;border-radius:40px;text-decoration:none;transition:all 0.2s;}
+    .btn-topbar-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,161,0,0.4);}
+
+    /* ── NAVBAR ── */
+    .login-navbar{position:sticky;top:0;z-index:100;background:rgba(14,36,71,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+    .login-navbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .logo{display:flex;align-items:center;text-decoration:none;}
+    .logo span{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:white;letter-spacing:-0.02em;}
+    .login-menu-btn{display:none;background:rgba(255,255,255,0.07);border:none;border-radius:8px;padding:8px;cursor:pointer;color:white;}
+    .login-mobile-menu{display:none;background:rgba(14,36,71,0.98);border-top:1px solid var(--border);padding:16px 40px 24px;}
+    .login-mobile-menu.open{display:block;}
+    .login-mobile-menu a{display:block;padding:12px 0;color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .login-mobile-menu a:hover{color:var(--gold2);}
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb{background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.05);padding:10px 0;}
+    .breadcrumb-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:8px;}
+    .bc-link{color:rgba(255,255,255,0.35);font-size:0.7rem;text-decoration:none;transition:color 0.2s;}
+    .bc-link:hover{color:var(--gold2);}
+    .bc-sep{color:rgba(255,255,255,0.15);font-size:0.65rem;}
+    .bc-current{color:var(--gold);font-size:0.7rem;font-weight:600;}
+
+    /* ── LOGIN HERO ── */
+    .login-hero{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:60px 20px;
+      position:relative;
+      overflow:hidden;
+      background:radial-gradient(ellipse 120% 80% at 70% 40%,#0e2d55 0%,#0d1f3c 60%);
+      min-height:calc(100vh - 111px);
+    }
+    .login-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+    .login-blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+    .lb1{width:600px;height:600px;background:radial-gradient(circle,rgba(26,122,110,0.2) 0%,transparent 70%);top:-200px;right:-100px;animation:blobFloat 14s ease-in-out infinite;}
+    .lb2{width:500px;height:500px;background:radial-gradient(circle,rgba(245,161,0,0.1) 0%,transparent 70%);bottom:-150px;left:-80px;animation:blobFloat 18s ease-in-out infinite reverse;}
+    @keyframes blobFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.04);}}
+
+    .login-card{
+      position:relative;z-index:2;
+      display:flex;
+      width:900px;max-width:95vw;
+      min-height:580px;
+      max-height:92vh;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 40px 100px rgba(0,0,0,0.5);
+    }
+
+    /* Left brand panel */
+    .login-brand{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:52px;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(145deg,#1a7a6e,#0e2447);
+    }
+    .login-brand::before{content:'';position:absolute;top:-56px;right:-56px;width:208px;height:208px;border-radius:50%;border:40px solid rgba(255,255,255,0.05);pointer-events:none;}
+    .login-brand::after{content:'';position:absolute;bottom:-80px;left:40px;width:288px;height:288px;border-radius:50%;border:50px solid rgba(245,161,0,0.08);pointer-events:none;}
+
+    .brand-logo{display:flex;align-items:center;gap:12px;z-index:2;position:relative;}
+    .brand-logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;box-shadow:0 4px 16px rgba(245,161,0,0.35);}
+    .brand-logo-text{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:white;}
+    .brand-logo-text span{color:var(--gold2);}
+    .brand-headline{z-index:2;position:relative;}
+    .brand-headline h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.1;color:white;margin-bottom:14px;}
+    .brand-headline h2 span{color:var(--gold2);}
+    .brand-headline p{font-size:0.84rem;line-height:1.7;color:rgba(255,255,255,0.55);}
+    .brand-stats{display:flex;gap:32px;z-index:2;position:relative;}
+    .brand-stat-num{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .brand-stat-label{font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:3px;}
+
+    /* Right form panel */
+    .login-form-panel{
+      flex:1;
+      background:rgba(255,255,255,0.97);
+      padding:32px 48px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      position:relative;
+      overflow-y:auto;
+    }
+    .login-form-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--teal2),var(--gold2));background-size:200% 100%;animation:shimmer 3s linear infinite;}
+    @keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+
+    .login-form-panel h3{font-family:'Playfair Display',serif;font-weight:700;font-size:1.8rem;color:var(--ink);margin-bottom:5px;}
+    .login-form-panel > p, #panel-login > p, #panel-signup > p{font-size:0.82rem;color:#94a3b8;margin-bottom:20px;}
+
+    .lf-label{display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#64748b;margin-bottom:7px;}
+    .lf-group{margin-bottom:18px;}
+    .lf-input{width:100%;padding:13px 16px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:0.875rem;font-family:'Outfit',sans-serif;background:#fff;color:var(--ink);transition:border-color 0.2s,box-shadow 0.2s;outline:none;appearance:none;}
+    .lf-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,122,110,0.1);}
+    .lf-input::placeholder{color:#cbd5e1;}
+    .pw-wrap{position:relative;}
+    .pw-wrap .lf-input{padding-right:46px;}
+    .pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:#94a3b8;line-height:1;padding:0;}
+    .pw-toggle:hover{color:var(--ink);}
+    .lf-error{font-size:0.68rem;color:#ef4444;margin-top:6px;display:none;}
+    .lf-error.show{display:block;}
+    .pw-checklist{margin-top:8px;margin-bottom:4px;padding:14px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;display:none;flex-direction:column;gap:6px;}
+    .pw-checklist.show{display:flex;}
+    .pw-rule{font-size:0.72rem;}
+    .forgot-link{display:block;text-align:right;font-size:0.75rem;color:var(--teal);text-decoration:none;margin-bottom:20px;transition:color 0.2s;cursor:pointer;}
+    .forgot-link:hover{color:var(--gold);}
+    .signin-btn{width:100%;background:var(--ink);color:white;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.92rem;padding:15px;border-radius:14px;border:none;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;}
+    .signin-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#0a2d6e,var(--teal));opacity:0;transition:opacity 0.3s;}
+    .signin-btn:hover::before{opacity:1;}
+    .signin-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(13,31,60,0.4);}
+    .signin-btn span,.signin-btn-arr{position:relative;z-index:1;}
+    .signin-btn-arr{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:transform 0.2s;}
+    .signin-btn:hover .signin-btn-arr{transform:translateX(4px);}
+    .or-divider{text-align:center;font-size:0.75rem;color:#94a3b8;margin:18px 0;position:relative;}
+    .or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#e2e8f0;}
+    .or-divider::before{left:0;}.or-divider::after{right:0;}
+    .signup-link-row{text-align:center;font-size:0.82rem;color:#94a3b8;}
+    .signup-link-row a{color:var(--teal);font-weight:600;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+    .signup-link-row a:hover{color:var(--gold);}
+
+    /* Form Tabs */
+    .form-tabs{display:flex;gap:4px;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:24px;}
+    .form-tab{flex:1;padding:9px;border:none;background:none;border-radius:9px;font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;cursor:pointer;transition:all 0.2s;}
+    .form-tab.active{background:white;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+    .form-tab:hover:not(.active){color:var(--teal);}
+
+    /* Toast */
+    #toast{position:fixed;bottom:28px;right:28px;background:var(--ink);color:white;padding:13px 20px;border-radius:14px;font-size:0.82rem;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.3);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:9999;pointer-events:none;}
+    #toast.show{transform:translateY(0);opacity:1;}
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="tel:7670800000" class="topbar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        7670 800 000
+      </a>
+      <span style="color:rgba(255,255,255,0.1)">|</span>
+      <a href="https://api.whatsapp.com/send/?phone=918802219999" class="topbar-link">
+        <svg fill="#25d366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a9.92 9.92 0 01-4.798-1.243l-3.441.904.922-3.366A9.862 9.862 0 012.1 11.971C2.1 6.48 6.54 2.04 12.029 2.04c5.49 0 9.93 4.44 9.93 9.93s-4.44 9.91-9.93 9.91z"/></svg>
+        +91 880 221 9999
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a href="jobsite.html" class="btn-topbar-ghost">Jobsite Dashboard</a>
+      <a href="contactus.html" class="btn-topbar-gold">Contact Us →</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="login-navbar">
+  <div class="login-navbar-inner">
+    <a href="login.html" class="logo"><span>VisaDirect</span></a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="login-menu-btn" id="loginMenuBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="login-mobile-menu" id="loginMobileMenu">
+    <a href="migrate.html">Migrate</a>
+    <a href="eligibility.html">Eligibility Check</a>
+    <a href="student.html">Student Visa</a>
+    <a href="coaching.html">Coaching</a>
+    <a href="jobsite.html">Jobsite</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contactus.html">Contact Us</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html" class="bc-link">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-current">Login</span>
+  </div>
+</div>
+
+<!-- LOGIN HERO -->
+<div class="login-hero">
+  <div class="login-blob lb1"></div>
+  <div class="login-blob lb2"></div>
+
+  <div class="login-card">
+    <!-- Left brand panel -->
+    <div class="login-brand">
+      <div class="brand-logo">
+        <div class="brand-logo-mark">V</div>
+        <div class="brand-logo-text"><span>Visa</span>Direct</div>
+      </div>
+      <div class="brand-headline">
+        <h2>Your Journey<br/>to <span>Global</span><br/>Opportunities</h2>
+        <p>India's No.1 Immigration &amp; Visa Consultant — trusted by over 2 lakh happy customers since 2023.</p>
+      </div>
+      <div class="brand-stats">
+        <div><div class="brand-stat-num">1+</div><div class="brand-stat-label">Years</div></div>
+        <div><div class="brand-stat-num">2L+</div><div class="brand-stat-label">Customers</div></div>
+        <div><div class="brand-stat-num">50+</div><div class="brand-stat-label">Offices</div></div>
+      </div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="login-form-panel">
+
+      <!-- Tab switcher -->
+      <div class="form-tabs">
+        <button class="form-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="form-tab" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div id="panel-login">
+        <h3>Welcome back</h3>
+        <p>Sign in to your VisaDirect account</p>
+
+        <div class="lf-group">
+          <label class="lf-label">Email Address</label>
+          <input id="inp-email" type="email" class="lf-input" placeholder="you@example.com"
+            oninput="clearFieldErr('email')"
+            onkeydown="if(event.key==='Enter') document.getElementById('inp-password').focus()"/>
+          <p class="lf-error" id="err-email"></p>
+        </div>
+
+        <div class="lf-group">
+          <label class="lf-label">Password</label>
+          <div class="pw-wrap">
+            <input id="inp-password" type="password" class="lf-input" placeholder="Enter your password"
+              oninput="clearFieldErr('password')"
+              onkeydown="if(event.key==='Enter') handleLogin()"/>
+            <button type="button" class="pw-toggle" id="pw-toggle" onclick="togglePw('inp-password','pw-toggle')">👁</button>
+          </div>
+          <p class="lf-error" id="err-password"></p>
+        </div>
+
+        <a class="forgot-link">Forgot password?</a>
+
+        <button class="signin-btn" id="btn-signin" type="button" onclick="handleLogin()">
+          <span>Sign In</span>
+          <div class="signin-btn-arr">→</div>
+        </button>
+
+        <div class="or-divider">or</div>
+        <p class="signup-link-row">Don't have an account? <a onclick="switchTab('signup')">Create one free</a></p>
+      </div>
+
+      <!-- ── SIGNUP FORM ── -->
+      <div id="panel-signup" style="display:none;">
+        <h3>Create Account</h3>
+        <p>Join VisaDirect — it's free</p>
+
+        <div style="display:flex;gap:12px;">
+          <div class="lf-group" style="flex:1;">
+            <label class="lf-label">First Name</label>
+            <input id="su-fname" type="text" class="lf-input" placeholder="Rahul"
+              oninput="clearFieldErr('su-fname')"
+              onkeydown="if(event.key==='Enter') document.getElementById('su-lname').focus()"/>
+            <p class="lf-error" id="err-su-fname"></p>
+          </div>
+          <div class="lf-group" style="flex:1;">
+            <label class="lf-label">Last Name</label>
+            <input id="su-lname" type="text" class="lf-input" placeholder="Sharma"
+              oninput="clearFieldErr('su-lname')"
+              onkeydown="if(event.key==='Enter') document.getElementById('su-email').focus()"/>
+            <p class="lf-error" id="err-su-lname"></p>
+          </div>
+        </div>
+
+        <div class="lf-group">
+          <label class="lf-label">Email Address</label>
+          <input id="su-email" type="email" class="lf-input" placeholder="you@example.com"
+            oninput="clearFieldErr('su-email')"
+            onkeydown="if(event.key==='Enter') document.getElementById('su-password').focus()"/>
+          <p class="lf-error" id="err-su-email"></p>
+        </div>
+
+        <div class="lf-group">
+          <label class="lf-label">Password</label>
+          <div class="pw-wrap">
+            <input id="su-password" type="password" class="lf-input" placeholder="Create a strong password"
+              oninput="liveCheckPw()"
+              onkeydown="if(event.key==='Enter') document.getElementById('su-confirm').focus()"/>
+            <button type="button" class="pw-toggle" id="su-pw-toggle" onclick="togglePw('su-password','su-pw-toggle')">👁</button>
+          </div>
+          <p class="lf-error" id="err-su-password"></p>
+        </div>
+
+        <div class="pw-checklist" id="pw-checklist">
+          <div id="rc-len"     class="pw-rule" style="color:#ef4444">✗ At least 8 characters</div>
+          <div id="rc-upper"   class="pw-rule" style="color:#ef4444">✗ One uppercase letter (A–Z)</div>
+          <div id="rc-lower"   class="pw-rule" style="color:#ef4444">✗ One lowercase letter (a–z)</div>
+          <div id="rc-num"     class="pw-rule" style="color:#ef4444">✗ One number (0–9)</div>
+          <div id="rc-special" class="pw-rule" style="color:#ef4444">✗ One special character (!@#$...)</div>
+        </div>
+
+        <div class="lf-group" style="margin-top:4px;">
+          <label class="lf-label">Confirm Password</label>
+          <div class="pw-wrap">
+            <input id="su-confirm" type="password" class="lf-input" placeholder="Re-enter password"
+              oninput="clearFieldErr('su-confirm')"
+              onkeydown="if(event.key==='Enter') handleSignup()"/>
+            <button type="button" class="pw-toggle" id="su-conf-toggle" onclick="togglePw('su-confirm','su-conf-toggle')">👁</button>
+          </div>
+          <p class="lf-error" id="err-su-confirm"></p>
+        </div>
+
+        <button class="signin-btn" id="btn-signup" type="button" onclick="handleSignup()">
+          <span>Create Account</span>
+          <div class="signin-btn-arr">→</div>
+        </button>
+
+        <div class="or-divider">or</div>
+        <p class="signup-link-row">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+  // ─── Password Rules ───
+  var PW_RULES = [
+    { id:'rc-len',     fn:function(p){return p.length>=8;},              pass:'✓ At least 8 characters',          fail:'✗ At least 8 characters' },
+    { id:'rc-upper',   fn:function(p){return /[A-Z]/.test(p);},          pass:'✓ One uppercase letter (A–Z)',      fail:'✗ One uppercase letter (A–Z)' },
+    { id:'rc-lower',   fn:function(p){return /[a-z]/.test(p);},          pass:'✓ One lowercase letter (a–z)',      fail:'✗ One lowercase letter (a–z)' },
+    { id:'rc-num',     fn:function(p){return /[0-9]/.test(p);},          pass:'✓ One number (0–9)',                fail:'✗ One number (0–9)' },
+    { id:'rc-special', fn:function(p){return /[!@#$%^&*()\-_=+\[\]{};':"\\|,.<>/?`~]/.test(p);}, pass:'✓ One special character (!@#$...)', fail:'✗ One special character (!@#$...)' }
+  ];
+  function isPwStrong(p){ for(var i=0;i<PW_RULES.length;i++){if(!PW_RULES[i].fn(p))return false;}return true; }
+
+  // Live password strength checker (used only in signup)
+  function liveCheckPw(){
+    var p=document.getElementById('su-password').value;
+    var box=document.getElementById('pw-checklist');
+    if(p.length>0){
+      box.classList.add('show');
+      for(var i=0;i<PW_RULES.length;i++){
+        var el=document.getElementById(PW_RULES[i].id);
+        var ok=PW_RULES[i].fn(p);
+        el.textContent=ok?PW_RULES[i].pass:PW_RULES[i].fail;
+        el.style.color=ok?'#16a34a':'#ef4444';
+      }
+    } else { box.classList.remove('show'); }
+    clearFieldErr('su-password');
+  }
+
+  // ─── Field helpers ───
+  function showFieldErr(key,msg){
+    var inp=document.getElementById(key);
+    var err=document.getElementById('err-'+key);
+    if(!inp||!err) return;
+    inp.style.borderColor='#ef4444';
+    inp.style.boxShadow='0 0 0 4px rgba(239,68,68,0.12)';
+    err.textContent=msg;
+    err.classList.add('show');
+  }
+  function markFieldOk(key){
+    var inp=document.getElementById(key);
+    var err=document.getElementById('err-'+key);
+    if(!inp) return;
+    inp.style.borderColor='#22c55e';
+    inp.style.boxShadow='0 0 0 4px rgba(34,197,94,0.1)';
+    if(err) err.classList.remove('show');
+  }
+  function clearFieldErr(key){
+    var inp=document.getElementById(key);
+    if(!inp) return;
+    inp.style.borderColor='';inp.style.boxShadow='';
+    var err=document.getElementById('err-'+key);
+    if(err) err.classList.remove('show');
+  }
+
+  // ─── Password visibility toggle ───
+  function togglePw(inputId, btnId){
+    var inp=document.getElementById(inputId);
+    var btn=document.getElementById(btnId);
+    if(!inp||!btn) return;
+    if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}
+    else{inp.type='password';btn.textContent='👁';}
+  }
+
+  // ─── Tab switcher ───
+  function switchTab(tab){
+    document.getElementById('panel-login').style.display = tab==='login' ? '' : 'none';
+    document.getElementById('panel-signup').style.display = tab==='signup' ? '' : 'none';
+    document.getElementById('tab-login').classList.toggle('active', tab==='login');
+    document.getElementById('tab-signup').classList.toggle('active', tab==='signup');
+    // hide pw checklist when switching
+    document.getElementById('pw-checklist').classList.remove('show');
+  }
+
+  // ─── User storage helpers (localStorage) ───
+  function getUsers(){
+    try{ return JSON.parse(localStorage.getItem('vd_users')||'{}'); } catch(e){ return {}; }
+  }
+  function saveUsers(users){
+    localStorage.setItem('vd_users', JSON.stringify(users));
+  }
+
+  // ─── Redirect if already logged in ───
+  (function(){
+    var saved = localStorage.getItem('vd_session_user') || sessionStorage.getItem('yaxis_user');
+    if(saved){ window.location.href='home.html'; }
+  })();
+
+  // ─── LOGIN ───
+  function handleLogin(){
+    var email=document.getElementById('inp-email').value.trim().toLowerCase();
+    var pw=document.getElementById('inp-password').value;
+    var valid=true;
+
+    if(email===''){showFieldErr('inp-email','Email address is required.');valid=false;}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showFieldErr('inp-email','Please enter a valid email address.');valid=false;}
+    else{markFieldOk('inp-email');}
+
+    if(pw===''){showFieldErr('inp-password','Password is required.');valid=false;}
+    else{markFieldOk('inp-password');}
+
+    if(!valid) return;
+
+    var users=getUsers();
+    if(!users[email]){
+      showFieldErr('inp-email','No account found with this email. Please sign up first.');
+      return;
+    }
+    if(users[email].password !== pw){
+      showFieldErr('inp-password','Incorrect password. Please try again.');
+      return;
+    }
+
+    localStorage.setItem('vd_session_user', users[email].name);
+    sessionStorage.setItem('yaxis_user', users[email].name);
+    showToast('Welcome back, '+users[email].name+'!');
+    setTimeout(function(){ window.location.href='home.html'; }, 800);
+  }
+
+  // ─── SIGNUP ───
+  function handleSignup(){
+    var fname=document.getElementById('su-fname').value.trim();
+    var lname=document.getElementById('su-lname').value.trim();
+    var email=document.getElementById('su-email').value.trim().toLowerCase();
+    var pw=document.getElementById('su-password').value;
+    var conf=document.getElementById('su-confirm').value;
+    var valid=true;
+
+    if(fname===''){showFieldErr('su-fname','First name is required.');valid=false;}
+    else{markFieldOk('su-fname');}
+
+    if(lname===''){showFieldErr('su-lname','Last name is required.');valid=false;}
+    else{markFieldOk('su-lname');}
+
+    if(email===''){showFieldErr('su-email','Email address is required.');valid=false;}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showFieldErr('su-email','Please enter a valid email address.');valid=false;}
+    else{markFieldOk('su-email');}
+
+    if(pw===''){showFieldErr('su-password','Password is required.');valid=false;}
+    else if(!isPwStrong(pw)){showFieldErr('su-password','Password does not meet all requirements below.');document.getElementById('pw-checklist').classList.add('show');valid=false;}
+    else{markFieldOk('su-password');}
+
+    if(conf===''){showFieldErr('su-confirm','Please confirm your password.');valid=false;}
+    else if(conf !== pw){showFieldErr('su-confirm','Passwords do not match.');valid=false;}
+    else{markFieldOk('su-confirm');}
+
+    if(!valid) return;
+
+    var users=getUsers();
+    if(users[email]){
+      showFieldErr('su-email','An account with this email already exists. Please sign in.');
+      return;
+    }
+
+    var name = fname+' '+lname;
+    users[email]={ name:name, password:pw };
+    saveUsers(users);
+
+    localStorage.setItem('vd_session_user', name);
+    sessionStorage.setItem('yaxis_user', name);
+    showToast('Account created! Welcome to VisaDirect, '+fname+'!');
+    setTimeout(function(){ window.location.href='home.html'; }, 900);
+  }
+
+  // ─── Toast ───
+  function showToast(msg){
+    var t=document.getElementById('toast');
+    document.getElementById('toastMsg').textContent=msg;
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},3500);
+  }
+
+  // ─── Mobile menu ───
+  document.getElementById('loginMenuBtn').addEventListener('click',function(){
+    document.getElementById('loginMobileMenu').classList.toggle('open');
+  });
+</script>
+<script src="login-state.js"></script>
+</body>
+</html>

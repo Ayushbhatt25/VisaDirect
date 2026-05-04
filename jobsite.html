@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find High-Paying Jobs Abroad - VisaDirect Jobs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0d1f3c;
+      --ink2: #0e2447;
+      --navy: #0d1f3c;
+      --teal: #1a7a6e;
+      --teal2: #22a896;
+      --gold: #f5a100;
+      --gold2: #ffb830;
+      --cream: #eef2f8;
+      --white: #ffffff;
+      --border: rgba(255,255,255,0.07);
+      --text-muted: rgba(255,255,255,0.52);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;}
+
+    /* TOPBAR */
+    .topbar{background:rgba(13,31,60,0.97);border-bottom:1px solid var(--border);padding:9px 0;backdrop-filter:blur(16px);position:relative;z-index:200;}
+    .topbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;}
+    .topbar-left{display:flex;align-items:center;gap:24px;}
+    .topbar-link{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.5);font-size:0.72rem;text-decoration:none;transition:color 0.2s;}
+    .topbar-link:hover{color:var(--gold2);}
+    .topbar-link svg{width:13px;height:13px;flex-shrink:0;}
+    .topbar-right{display:flex;align-items:center;gap:14px;}
+    .btn-login{font-size:0.72rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;padding:6px 14px;border:1px solid rgba(255,255,255,0.12);border-radius:40px;}
+    .btn-login:hover{color:var(--gold2);border-color:rgba(245,161,0,0.3);}
+    .btn-signup{font-size:0.72rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;padding:6px 14px;}
+    .btn-signup:hover{color:var(--gold2);}
+    .btn-premium{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-size:0.72rem;font-weight:700;padding:7px 18px;border-radius:40px;text-decoration:none;transition:all 0.2s;}
+    .btn-premium:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,161,0,0.4);}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:100;background:rgba(14,36,71,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+    .navbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .logo{display:flex;align-items:center;text-decoration:none;}
+    .logo img{height:38px;width:auto;display:block;}
+    .nav-links{display:flex;align-items:center;gap:28px;}
+    .nav-link{font-size:0.78rem;font-weight:500;color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s;position:relative;}
+    .nav-link:hover,.nav-link.active{color:var(--gold2);}
+    .nav-link.highlight{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);padding:7px 18px;border-radius:40px;font-weight:700;}
+    .nav-link.highlight:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,161,0,0.35);color:var(--ink);}
+    .has-dropdown{position:relative;}
+    .dropdown{position:absolute;top:calc(100% + 12px);left:0;background:var(--ink2);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:8px;min-width:200px;opacity:0;pointer-events:none;transform:translateY(8px);transition:all 0.2s;z-index:50;}
+    .has-dropdown:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+    .dropdown a{display:block;padding:10px 14px;font-size:0.78rem;color:rgba(255,255,255,0.65);text-decoration:none;border-radius:8px;transition:all 0.15s;}
+    .dropdown a:hover{background:rgba(255,255,255,0.06);color:var(--gold2);}
+    .menu-btn{display:none;background:rgba(255,255,255,0.07);border:none;border-radius:8px;padding:8px;cursor:pointer;color:white;}
+    .mobile-menu{display:none;background:rgba(14,36,71,0.98);border-top:1px solid var(--border);padding:16px 40px 24px;}
+    .mobile-menu.open{display:block;}
+    .mobile-menu a{display:block;padding:12px 0;color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .mobile-menu a:hover{color:var(--gold2);}
+
+    /* HERO */
+    .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 130% 80% at 60% 40%,#0e2d55 0%,#0d1f3c 65%);}
+    .hero-mesh{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .mesh-blob{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;}
+    .blob-1{width:700px;height:700px;background:radial-gradient(circle,rgba(26,122,110,0.16) 0%,transparent 70%);top:-200px;right:-100px;animation:blobFloat 14s ease-in-out infinite;}
+    .blob-2{width:500px;height:500px;background:radial-gradient(circle,rgba(245,161,0,0.08) 0%,transparent 70%);bottom:-150px;left:-80px;animation:blobFloat 18s ease-in-out infinite reverse;}
+    .blob-3{width:350px;height:350px;background:radial-gradient(circle,rgba(14,55,130,0.18) 0%,transparent 70%);top:45%;left:35%;animation:blobFloat 11s ease-in-out infinite 3s;}
+    @keyframes blobFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.04);}}
+    .hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+    .hero-inner{max-width:1320px;margin:0 auto;padding:80px 40px 80px;position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:center;}
+
+    .hero-left{}
+    .pill-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,161,0,0.09);border:1px solid rgba(245,161,0,0.22);border-radius:100px;padding:6px 16px 6px 10px;margin-bottom:28px;width:fit-content;animation:fadeUp 0.7s ease both;}
+    .pill-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:glow 2s ease-in-out infinite;}
+    @keyframes glow{0%,100%{box-shadow:0 0 6px var(--gold);}50%{box-shadow:0 0 18px var(--gold2);}}
+    .pill-tag span{font-size:0.7rem;font-weight:600;color:var(--gold2);letter-spacing:0.1em;text-transform:uppercase;}
+    .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:900;line-height:1.08;letter-spacing:-0.02em;margin-bottom:20px;color:var(--white);animation:fadeUp 0.7s ease 0.1s both;}
+    .hero-h1 em{display:block;background:linear-gradient(135deg,var(--gold),var(--gold2),#ffd070);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal;}
+    .hero-desc{font-size:0.98rem;line-height:1.8;color:rgba(255,255,255,0.52);max-width:480px;margin-bottom:36px;font-weight:300;animation:fadeUp 0.7s ease 0.2s both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+    .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;animation:fadeUp 0.7s ease 0.25s both;}
+    .cta-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-family:'Outfit',sans-serif;font-weight:700;font-size:0.88rem;padding:14px 28px;border-radius:14px;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
+    .cta-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,161,0,0.4);}
+    .cta-secondary{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);color:white;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.88rem;padding:14px 28px;border-radius:14px;text-decoration:none;transition:all 0.2s;}
+    .cta-secondary:hover{border-color:rgba(245,161,0,0.4);background:rgba(245,161,0,0.06);}
+
+    .stats-row{display:flex;gap:0;animation:fadeUp 0.7s ease 0.35s both;}
+    .stat-item{padding:0 28px;text-align:center;border-right:1px solid rgba(255,255,255,0.08);}
+    .stat-item:first-child{padding-left:0;}
+    .stat-item:last-child{border-right:none;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .stat-label{font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.32);margin-top:4px;}
+
+    /* SEARCH CARD */
+    .search-card{background:rgba(255,255,255,0.97);border-radius:28px;padding:40px 36px;box-shadow:0 40px 100px rgba(0,0,0,0.5);position:relative;overflow:hidden;animation:fadeUp 0.7s ease 0.15s both;}
+    .search-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--teal2),var(--gold2));background-size:200% 100%;animation:shimmer 3s linear infinite;}
+    @keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    .search-card-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+    .search-card-sub{font-size:0.82rem;color:#94a3b8;margin-bottom:28px;}
+    .field-label{display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#64748b;margin-bottom:7px;}
+    .field-group{margin-bottom:18px;}
+    .form-input{width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:0.875rem;font-family:'Outfit',sans-serif;background:#fff;color:var(--ink);transition:border-color 0.2s,box-shadow 0.2s;outline:none;appearance:none;}
+    .form-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,122,110,0.1);}
+    .form-input::placeholder{color:#cbd5e1;}
+    .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23475569' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer;}
+    .search-btn{width:100%;background:var(--ink);color:white;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;padding:15px;border-radius:14px;border:none;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;}
+    .search-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#0a2d6e,var(--teal));opacity:0;transition:opacity 0.3s;}
+    .search-btn:hover::before{opacity:1;}
+    .search-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(13,31,60,0.5);}
+    .search-btn span{position:relative;z-index:1;}
+    .search-btn-arrow{position:relative;z-index:1;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:transform 0.2s;}
+    .search-btn:hover .search-btn-arrow{transform:translateX(4px);}
+
+    /* MARQUEE */
+    .marquee-strip{background:linear-gradient(90deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);padding:14px 0;overflow:hidden;}
+    .marquee-track{display:flex;animation:marquee 30s linear infinite;width:max-content;}
+    .marquee-item{display:flex;align-items:center;gap:14px;padding:0 32px;white-space:nowrap;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.75rem;color:var(--ink);text-transform:uppercase;letter-spacing:0.08em;}
+    .marquee-dot{width:4px;height:4px;border-radius:50%;background:rgba(13,31,60,0.3);}
+    @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+    /* FEATURES SECTION */
+    .features-section{padding:100px 0;background:var(--cream);}
+    .section-inner{max-width:1320px;margin:0 auto;padding:0 40px;}
+    .section-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(13,31,60,0.06);border-radius:100px;padding:6px 16px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;}
+    .eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;color:var(--ink);margin-bottom:10px;line-height:1.1;letter-spacing:-0.02em;}
+    .section-sub{font-size:0.9rem;color:#94a3b8;margin-bottom:52px;}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+    .feature-card{background:white;border-radius:24px;padding:40px 32px;border:1.5px solid #e8eef8;transition:all 0.3s;position:relative;overflow:hidden;}
+    .feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));opacity:0;transition:opacity 0.3s;}
+    .feature-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(13,31,60,0.1);border-color:rgba(26,122,110,0.3);}
+    .feature-card:hover::before{opacity:1;}
+    .feat-icon{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;font-size:1.6rem;}
+    .feat-icon.teal{background:rgba(26,122,110,0.1);}
+    .feat-icon.gold{background:rgba(245,161,0,0.1);}
+    .feat-icon.navy{background:rgba(13,31,60,0.07);}
+    .feat-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--ink);margin-bottom:8px;}
+    .feat-desc{font-size:0.8rem;color:#64748b;line-height:1.7;}
+    .feat-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:0.78rem;font-weight:600;color:var(--teal);text-decoration:none;transition:color 0.2s;}
+    .feat-link:hover{color:var(--ink);}
+
+    /* SKILL SHORTAGE TABLE SECTION */
+    .table-section{padding:100px 0;background:white;}
+    .table-wrap{overflow-x:auto;margin-top:0;}
+    table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+    thead tr{background:var(--navy);}
+    thead th{padding:14px 20px;text-align:left;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7);}
+    tbody tr{border-bottom:1px solid #f1f5f9;transition:background 0.15s;}
+    tbody tr:hover{background:#f8fafc;}
+    tbody td{padding:14px 20px;color:#475569;line-height:1.5;}
+    tbody td:first-child{font-weight:600;color:var(--ink);}
+    tbody td:last-child{color:var(--teal);font-weight:600;}
+
+    /* REGIONS TABLE */
+    .regions-table thead tr{background:linear-gradient(135deg,var(--teal),var(--teal2));}
+
+    /* HOW TO SECTION */
+    .howto-section{padding:100px 0;background:var(--ink);position:relative;overflow:hidden;}
+    .howto-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 80% 30%,rgba(26,122,110,0.1) 0%,transparent 50%),radial-gradient(circle at 20% 70%,rgba(245,161,0,0.06) 0%,transparent 50%);pointer-events:none;}
+    .howto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:52px;}
+    .step-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;transition:all 0.3s;position:relative;}
+    .step-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(245,161,0,0.25);transform:translateY(-4px);}
+    .step-num{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.85rem;margin-bottom:16px;}
+    .step-title{font-weight:700;font-size:0.92rem;color:white;margin-bottom:8px;}
+    .step-desc{font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.7;}
+
+    /* BENEFITS SECTION */
+    .benefits-section{padding:100px 0;background:var(--cream);}
+    .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px;}
+    .benefit-card{background:white;border-radius:18px;padding:28px 28px 28px 24px;border:1.5px solid #e8eef8;display:flex;align-items:flex-start;gap:16px;transition:all 0.25s;}
+    .benefit-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,31,60,0.1);border-color:rgba(26,122,110,0.3);}
+    .ben-icon{width:44px;height:44px;border-radius:12px;background:rgba(26,122,110,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;}
+    .ben-title{font-weight:700;font-size:0.92rem;color:var(--ink);margin-bottom:5px;}
+    .ben-desc{font-size:0.78rem;color:#64748b;line-height:1.65;}
+
+    /* FAQ SECTION */
+    .faq-section{padding:100px 0;background:white;}
+    .faq-list{max-width:860px;margin:52px auto 0;}
+    .faq-item{border:1.5px solid #e8eef8;border-radius:16px;margin-bottom:12px;overflow:hidden;transition:border-color 0.2s;}
+    .faq-item.open{border-color:rgba(26,122,110,0.35);}
+    .faq-q{width:100%;background:white;border:none;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;color:var(--ink);text-align:left;gap:16px;transition:background 0.15s;}
+    .faq-q:hover{background:#f8fafc;}
+    .faq-item.open .faq-q{background:#f0faf9;}
+    .faq-chevron{width:20px;height:20px;border-radius:6px;background:rgba(13,31,60,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.3s,background 0.2s;}
+    .faq-item.open .faq-chevron{transform:rotate(180deg);background:rgba(26,122,110,0.15);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+    .faq-item.open .faq-a{max-height:600px;}
+    .faq-a-inner{padding:0 24px 20px;font-size:0.82rem;color:#64748b;line-height:1.8;}
+    .faq-a-inner ul{margin:10px 0 0 18px;}
+    .faq-a-inner li{margin-bottom:6px;}
+    .faq-a-inner strong{color:var(--ink);}
+
+    /* DISCLAIMER */
+    .disclaimer{background:rgba(245,161,0,0.06);border:1px solid rgba(245,161,0,0.2);border-radius:14px;padding:20px 24px;margin:52px auto 0;max-width:860px;font-size:0.78rem;color:#64748b;line-height:1.7;}
+    .disclaimer strong{color:var(--ink);}
+
+    /* FOOTER */
+    .footer{padding:70px 0 0;background:#060e1c;border-top:1px solid rgba(255,255,255,0.05);}
+    .footer-inner{max-width:1320px;margin:0 auto;padding:0 40px;}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .footer-col-title{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.82);margin-bottom:18px;}
+    .footer-link{display:block;font-size:0.78rem;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:11px;transition:color 0.2s;}
+    .footer-link:hover{color:var(--gold2);}
+    .footer-contact-section{padding:52px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .contact-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+    .contact-card{display:flex;flex-direction:column;gap:6px;}
+    .contact-flag{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+    .contact-flag img{width:24px;height:auto;border-radius:3px;}
+    .contact-country{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold2);}
+    .contact-card a{font-size:0.75rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
+    .contact-card a:hover{color:var(--gold2);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap;}
+    .footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2);}
+    .footer-legal{display:flex;flex-wrap:wrap;gap:20px;}
+    .footer-legal a{font-size:0.7rem;color:rgba(255,255,255,0.22);text-decoration:none;transition:color 0.2s;}
+    .footer-legal a:hover{color:var(--gold2);}
+
+    /* MODAL BACKDROP */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(7,16,31,0.85);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+    .modal-backdrop.open{opacity:1;pointer-events:all;}
+    .modal-box{background:white;border-radius:28px;padding:44px 40px;max-width:460px;width:90%;position:relative;transform:translateY(20px);transition:transform 0.3s;max-height:90vh;overflow-y:auto;}
+    .modal-backdrop.open .modal-box{transform:translateY(0);}
+    .modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:#f1f5f9;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#64748b;transition:background 0.2s;}
+    .modal-close:hover{background:#e2e8f0;}
+    .modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+    .modal-sub{font-size:0.82rem;color:#94a3b8;margin-bottom:24px;}
+    .social-login{display:flex;gap:12px;margin-bottom:20px;}
+    .social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:12px;border:1.5px solid #e2e8f0;font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:600;color:var(--ink);text-decoration:none;transition:all 0.2s;cursor:pointer;background:white;}
+    .social-btn:hover{border-color:var(--teal);background:#f0faf9;}
+    .social-btn img{width:20px;height:20px;}
+    .or-divider{text-align:center;font-size:0.75rem;color:#94a3b8;margin:16px 0;position:relative;}
+    .or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#e2e8f0;}
+    .or-divider::before{left:0;}
+    .or-divider::after{right:0;}
+    .modal-label{display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#64748b;margin-bottom:7px;}
+    .modal-input{width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:0.875rem;font-family:'Outfit',sans-serif;background:#fff;color:var(--ink);outline:none;transition:border-color 0.2s;margin-bottom:14px;}
+    .modal-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,122,110,0.1);}
+    .modal-btn{width:100%;background:var(--ink);color:white;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;padding:14px;border-radius:12px;border:none;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+    .modal-btn:hover{background:var(--teal);}
+    .modal-footer-text{text-align:center;font-size:0.75rem;color:#94a3b8;margin-top:16px;}
+    .modal-footer-text a{color:var(--teal);text-decoration:none;font-weight:600;}
+    .modal-help{text-align:center;font-size:0.72rem;color:#94a3b8;margin-top:20px;}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:28px;right:28px;background:var(--ink2);color:white;padding:14px 20px;border-radius:14px;font-size:0.84rem;font-family:'Outfit',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:9999;pointer-events:none;border-left:4px solid var(--gold);max-width:340px;display:flex;align-items:center;gap:12px;}
+    #toast.show{transform:translateY(0);opacity:1;}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .reveal-d1{transition-delay:0.1s;}
+    .reveal-d2{transition-delay:0.2s;}
+    .reveal-d3{transition-delay:0.3s;}
+
+    @media(max-width:1100px){
+      .hero-inner{grid-template-columns:1fr;gap:52px;}
+      .search-card{max-width:540px;}
+      .features-grid{grid-template-columns:1fr 1fr;}
+      .benefits-grid{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr 1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr 1fr;}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .menu-btn{display:block;}
+      .features-grid{grid-template-columns:1fr;}
+      .howto-grid{grid-template-columns:1fr 1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:520px){
+      .hero-inner,.section-inner,.footer-inner{padding:0 22px;}
+      .hero-h1{font-size:2rem;}
+      .howto-grid{grid-template-columns:1fr;}
+      .stats-row{flex-wrap:wrap;gap:12px;}
+      .stat-item{border-right:none;}
+      .social-login{flex-direction:column;}
+      .footer-grid{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr 1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="tel:+917670800001" class="topbar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        +91 7670 800 001
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a href="#" class="btn-login" onclick="openModal('login');return false;">Log in</a>
+      <a href="#" class="btn-signup" onclick="openModal('signup');return false;">Sign up</a>
+      <a href="https://jobs.visadirect.com/premium-membership" class="btn-premium">✦ Try Premium</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="https://jobs.visadirect.com/" class="logo">
+      <span style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:white;letter-spacing:-0.02em;">VisaDirect</span>
+    </a>
+    <div class="nav-links">
+      <a href="https://jobs.visadirect.com/jobs" class="nav-link">Find Jobs</a>
+      <a href="https://jobs.visadirect.com/post-resumes/new" class="nav-link">Post Resume</a>
+      <a href="https://jobs.visadirect.com/employers/r/search" class="nav-link">Resume Zapper</a>
+      <div class="has-dropdown">
+        <a href="#" class="nav-link">For Employer ▾</a>
+        <div class="dropdown">
+          <a href="https://jobs.visadirect.com/r/search">Find Experts</a>
+          <a href="https://jobs.visadirect.com/jobs/employers/new">Post Job</a>
+          <a href="https://www.visadirect.com/why-choose-work/">Why VisaDirect</a>
+          <a href="https://www.visadirect.com/employer-recruitment-indian-candidates/">Complete Staffing Solution</a>
+        </div>
+      </div>
+      <a href="https://jobs.visadirect.com/jobs" class="nav-link highlight">Find Jobs Now →</a>
+    </div>
+    <button class="menu-btn" id="menuBtn">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://jobs.visadirect.com/jobs">Find Jobs</a>
+    <a href="https://jobs.visadirect.com/post-resumes/new">Post Resume</a>
+    <a href="https://jobs.visadirect.com/employers/r/search">Resume Zapper</a>
+    <a href="https://jobs.visadirect.com/r/search">Find Experts</a>
+    <a href="https://jobs.visadirect.com/jobs/employers/new">Post Job</a>
+    <a href="https://www.visadirect.com/why-choose-work/">Why VisaDirect</a>
+    <a href="https://jobs.visadirect.com/premium-membership">Try Premium</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="pill-tag"><div class="pill-dot"></div><span>Your First Step to Top Global Careers</span></div>
+      <h1 class="hero-h1">
+        Find High-Paying<br/>
+        <em>Jobs Abroad</em>
+      </h1>
+      <p class="hero-desc">Millions of skilled workers will be required to bridge global skill shortages by 2030. Unlock your career in the world's most in-demand industries today.</p>
+      <div class="hero-cta-row">
+        <a href="https://jobs.visadirect.com/jobs" class="cta-primary">Find Jobs →</a>
+        <a href="https://jobs.visadirect.com/post-resumes/new" class="cta-secondary">Post Resume</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Countries</div></div>
+        <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Jobs Listed</div></div>
+        <div class="stat-item"><div class="stat-num">1+</div><div class="stat-label">Years</div></div>
+        <div class="stat-item"><div class="stat-num">2L+</div><div class="stat-label">Customers</div></div>
+      </div>
+    </div>
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+      <h2 class="search-card-title">Find high paying overseas jobs</h2>
+      <p class="search-card-sub">Search across 12+ countries for your perfect role.</p>
+      <div class="field-group">
+        <label class="field-label">Select Country</label>
+        <select class="form-input form-select">
+          <option value="">Select your country</option>
+          <option>Australia</option>
+          <option>Canada</option>
+          <option>Denmark</option>
+          <option>Germany</option>
+          <option>Hong Kong</option>
+          <option>Ireland</option>
+          <option>New Zealand</option>
+          <option>Singapore</option>
+          <option>South Africa</option>
+          <option>UAE</option>
+          <option>United Kingdom</option>
+          <option>USA</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Job Title or Keyword</label>
+        <input type="text" class="form-input" placeholder="e.g. Software Engineer, Nurse..."/>
+      </div>
+      <button class="search-btn" onclick="showToast('Redirecting to jobs search...')">
+        <span>Find Jobs</span>
+        <div class="search-btn-arrow">→</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Australia Jobs</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Canada Opportunities</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UK Work Visa</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>USA Tech Jobs</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Germany Engineering</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UAE Careers</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Singapore Finance</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>New Zealand Healthcare</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Resume Zapper</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Post Resume</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Australia Jobs</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Canada Opportunities</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UK Work Visa</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>USA Tech Jobs</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Germany Engineering</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UAE Careers</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Singapore Finance</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>New Zealand Healthcare</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Resume Zapper</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Post Resume</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:52px;" class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-dot"></div>Our Services</div>
+      <h2 class="section-title">Everything You Need to Land<br/>Your Dream Overseas Job</h2>
+      <p class="section-sub">Powerful tools built for international job seekers</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feat-icon teal">🔍</div>
+        <div class="feat-title">Find Jobs</div>
+        <div class="feat-desc">Search thousands of high-paying overseas jobs across 12+ countries. Filter by location, industry, salary, and more.</div>
+        <a href="https://jobs.visadirect.com/jobs" class="feat-link">Browse All Jobs →</a>
+      </div>
+      <div class="feature-card reveal reveal-d1">
+        <div class="feat-icon gold">📄</div>
+        <div class="feat-title">Post Resume</div>
+        <div class="feat-desc">Unlock Global Opportunities with Y JOBS! Post your resume now to gain access into premium international job markets.</div>
+        <a href="https://jobs.visadirect.com/post-resumes/new" class="feat-link">Post Your Resume →</a>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feat-icon navy">⚡</div>
+        <div class="feat-title">Resume Zapper</div>
+        <div class="feat-desc">Just zap it to fast track your job search! Resume Zapper ensures fast and effective resume delivery to premier companies worldwide.</div>
+        <a href="https://jobs.visadirect.com/employers/r/search" class="feat-link">Try Resume Zapper →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILL SHORTAGE TABLE -->
+<section class="table-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-dot"></div>Global Skill Shortage</div>
+      <h2 class="section-title">Understanding the Global Skill Shortage</h2>
+      <p class="section-sub" style="margin-bottom:32px;">The global economy is evolving rapidly, driven by technological advancements, demographic shifts, and changing market dynamics.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>In-Demand Skills</th>
+            <th>Industries Facing Shortages</th>
+            <th>Projected Shortage by 2030</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Artificial Intelligence (AI)</td><td>Information Technology</td><td>500,000 professionals</td></tr>
+          <tr><td>Healthcare Professionals</td><td>Healthcare</td><td>7.6 million workers</td></tr>
+          <tr><td>Renewable Energy Experts</td><td>Energy and Environment</td><td>2.4 million specialists</td></tr>
+          <tr><td>Advanced Manufacturing Skills</td><td>Manufacturing and Production</td><td>1.5 million technicians</td></tr>
+          <tr><td>Cybersecurity Experts</td><td>Information Security</td><td>3.5 million experts</td></tr>
+          <tr><td>Data Scientists and Analysts</td><td>Data Analytics and Business Intelligence</td><td>2 million professionals</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:64px;" class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Top Regions with High Demand for Skilled Workers</h3>
+      <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:28px;">Where the highest-paying overseas roles are concentrated</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="regions-table">
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>In-Demand Sectors</th>
+            <th>Average Salary (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>North America</td><td>Technology, Healthcare, Finance</td><td>$80,000 – $150,000</td></tr>
+          <tr><td>Europe</td><td>Renewable Energy, IT, Engineering</td><td>€70,000 – €140,000</td></tr>
+          <tr><td>Asia-Pacific</td><td>Manufacturing, IT, Healthcare</td><td>$60,000 – $130,000</td></tr>
+          <tr><td>Middle East</td><td>Energy, Construction, IT</td><td>$70,000 – $160,000</td></tr>
+          <tr><td>Australia &amp; New Zealand</td><td>Healthcare, IT, Engineering</td><td>AUD 90,000 – AUD 160,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:52px;" class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:20px;">Key Drivers of Skill Shortages</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+        <div style="background:#f8fafc;border-radius:14px;padding:20px 22px;border:1.5px solid #e8eef8;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:6px;">🤖 Technological Advancements</div>
+          <div style="font-size:0.78rem;color:#64748b;line-height:1.65;">AI, automation, and machine learning are transforming industries.</div>
+        </div>
+        <div style="background:#f8fafc;border-radius:14px;padding:20px 22px;border:1.5px solid #e8eef8;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:6px;">👴 Aging Workforce</div>
+          <div style="font-size:0.78rem;color:#64748b;line-height:1.65;">Many developed countries face workforce shortages as older workers retire.</div>
+        </div>
+        <div style="background:#f8fafc;border-radius:14px;padding:20px 22px;border:1.5px solid #e8eef8;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:6px;">🎓 Educational Gaps</div>
+          <div style="font-size:0.78rem;color:#64748b;line-height:1.65;">Rapid skill changes outpace educational institutions.</div>
+        </div>
+        <div style="background:#f8fafc;border-radius:14px;padding:20px 22px;border:1.5px solid #e8eef8;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:6px;">🌍 Global Mobility</div>
+          <div style="font-size:0.78rem;color:#64748b;line-height:1.65;">Some regions have excess talent, while others face shortages.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO GET A JOB -->
+<section class="howto-section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.8);"><div class="eyebrow-dot"></div>Step by Step</div>
+      <h2 class="section-title" style="color:white;">How Can I Get a High-Paying<br/>Overseas Job?</h2>
+      <p class="section-sub">Follow these steps to fast-track your international career</p>
+    </div>
+    <div class="howto-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Identify Your Target Industry and Region</div>
+        <div class="step-desc">Determine which industry and region align with your skills and career goals.</div>
+      </div>
+      <div class="step-card reveal reveal-d1">
+        <div class="step-num">2</div>
+        <div class="step-title">Enhance Your Skill Set</div>
+        <div class="step-desc">Invest in certifications and training programs recognized internationally.</div>
+      </div>
+      <div class="step-card reveal reveal-d2">
+        <div class="step-num">3</div>
+        <div class="step-title">Prepare a Global-Ready Resume</div>
+        <div class="step-desc">Tailor your resume for international standards and formats.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">4</div>
+        <div class="step-title">Leverage Professional Networks</div>
+        <div class="step-desc">Use LinkedIn and job fairs to connect with professionals and recruiters.</div>
+      </div>
+      <div class="step-card reveal reveal-d1">
+        <div class="step-num">5</div>
+        <div class="step-title">Understand Visa Requirements</div>
+        <div class="step-desc">Research visa regulations and work permit requirements in your target country.</div>
+      </div>
+      <div class="step-card reveal reveal-d2">
+        <div class="step-num">6</div>
+        <div class="step-title">Consider Recruitment Agencies</div>
+        <div class="step-desc">Work with agencies like VisaDirect specializing in international job placements.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">7</div>
+        <div class="step-title">Stay Informed About Market Trends</div>
+        <div class="step-desc">Keep updated on industry and regional job market developments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="section-inner">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-dot"></div>Why Work Overseas</div>
+      <h2 class="section-title">Benefits of Working Overseas</h2>
+      <p class="section-sub" style="margin-bottom:0;">International careers offer far more than just higher salaries</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="ben-icon">🌏</div>
+        <div><div class="ben-title">Cultural Exposure</div><div class="ben-desc">Gain a broader perspective by working in different cultures and diverse environments.</div></div>
+      </div>
+      <div class="benefit-card reveal reveal-d1">
+        <div class="ben-icon">🚀</div>
+        <div><div class="ben-title">Career Advancement</div><div class="ben-desc">International experience accelerates career growth and opens up new leadership opportunities.</div></div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="ben-icon">🤝</div>
+        <div><div class="ben-title">Networking Opportunities</div><div class="ben-desc">Build a global professional network that can be invaluable for future career prospects.</div></div>
+      </div>
+      <div class="benefit-card reveal reveal-d1">
+        <div class="ben-icon">💡</div>
+        <div><div class="ben-title">Personal Growth</div><div class="ben-desc">Enhance adaptability, problem-solving skills, and independence through diverse challenges.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-inner">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-dot"></div>Frequently Asked Questions</div>
+      <h2 class="section-title">Everything You Need to Know</h2>
+      <p class="section-sub" style="margin-bottom:0;">Answers to the most common questions about overseas jobs</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What are the top industries with the highest demand for skilled workers overseas?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">The top industries experiencing significant skill shortages include Information Technology (especially Artificial Intelligence and Cybersecurity), Healthcare, Renewable Energy, Advanced Manufacturing, Data Analytics, and Engineering. These sectors are expanding rapidly and require specialized professionals to meet global demand.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Which regions offer the highest salaries for skilled professionals?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Regions offering the highest salaries include:<ul><li><strong>North America</strong> (US & Canada): $80,000 – $150,000 USD</li><li><strong>Middle East</strong> (UAE, Saudi Arabia, Qatar): $70,000 – $160,000 USD</li><li><strong>Europe</strong> (Germany, Netherlands, Nordic countries): €70,000 – €140,000</li><li><strong>Asia-Pacific</strong> (Singapore, Japan, South Korea): $60,000 – $130,000 USD</li><li><strong>Australia & New Zealand</strong>: AUD 90,000 – AUD 160,000</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How can I tailor my resume for international job applications?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Format Appropriately:</strong> Use a clear, professional layout preferred in the target country.</li><li><strong>Highlight Relevant Experience:</strong> Focus on skills and experiences that match the job requirements.</li><li><strong>Use International Standards:</strong> Include essential sections such as contact information, professional summary, work experience, education, and skills.</li><li><strong>Translate if Necessary:</strong> Ensure your resume is in the language required by the employer.</li><li><strong>Include Certifications:</strong> Highlight any internationally recognized certifications or qualifications.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What visa requirements should I be aware of when seeking a job overseas?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Visa requirements vary by country and depend on factors such as job type, duration of stay, and your nationality. Common visa types include skilled migration visas, work permits, and employer-sponsored visas. It's essential to:<ul><li><strong>Research Specific Requirements:</strong> Check the official immigration websites of your target country.</li><li><strong>Secure a Job Offer:</strong> Many countries require a job offer before applying for a work visa.</li><li><strong>Prepare Documentation:</strong> Gather necessary documents like your passport, qualifications, and proof of employment.</li><li><strong>Understand Processing Times:</strong> Visa applications can take several weeks to months, so plan accordingly.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What qualifications are most sought after by international employers?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">International employers highly value:<ul><li><strong>Advanced Degrees:</strong> Master's or Ph.D. in relevant fields.</li><li><strong>Professional Certifications:</strong> PMP, CISSP, or Data Science certifications.</li><li><strong>Technical Skills:</strong> Proficiency in AI, machine learning, software development, and data analysis.</li><li><strong>Language Skills:</strong> Fluency in English and other languages relevant to the region.</li><li><strong>Soft Skills:</strong> Leadership, communication, and problem-solving abilities.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How can I find reputable recruitment agencies for overseas jobs?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Research Online:</strong> Look for agencies with positive reviews and a strong online presence like VisaDirect.</li><li><strong>Check Credentials:</strong> Ensure the agency is licensed and has a good track record in your target industry.</li><li><strong>Seek Recommendations:</strong> Ask for referrals from professionals in your network who have secured overseas jobs.</li><li><strong>Attend Job Fairs:</strong> Participate in international job fairs where reputable agencies are present.</li><li><strong>Verify Services:</strong> Confirm the agency offers resume assistance, interview preparation, and visa support.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What are the benefits of working overseas compared to staying in my home country?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Higher Salaries:</strong> Often significantly higher compared to your home country.</li><li><strong>Career Advancement:</strong> International experience can accelerate career growth and open up new opportunities.</li><li><strong>Cultural Exposure:</strong> Gain a broader perspective by experiencing different cultures and work environments.</li><li><strong>Networking:</strong> Build a global professional network valuable for future career prospects.</li><li><strong>Personal Development:</strong> Enhance adaptability, independence, and problem-solving through diverse challenges.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I stay competitive in the global job market?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Continuous Learning:</strong> Keep your skills up-to-date with the latest industry trends and technologies.</li><li><strong>Gain Certifications:</strong> Obtain relevant certifications that are recognized internationally.</li><li><strong>Build a Strong Online Presence:</strong> Maintain an updated LinkedIn profile and professional portfolio.</li><li><strong>Network Actively:</strong> Connect with professionals and recruiters in your target regions.</li><li><strong>Adaptability:</strong> Be open to learning new cultures and adapting to different work environments.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What challenges might I face when working overseas and how can I overcome them?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner"><ul><li><strong>Cultural Differences:</strong> Overcome by learning about the local culture and being open-minded.</li><li><strong>Language Barriers:</strong> Improve language skills through courses and practice.</li><li><strong>Homesickness:</strong> Stay connected with family and friends, and engage in local communities.</li><li><strong>Legal and Visa Issues:</strong> Stay informed about visa regulations and comply with all legal requirements.</li><li><strong>Work-Life Balance:</strong> Establish routines that help maintain a healthy balance between work and personal life.</li></ul></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are there specific scholarships or programs that support working overseas?
+          <div class="faq-chevron"><svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes, there are several scholarships and programs that support international work opportunities:<ul><li><strong>DAAD Scholarships:</strong> Offer funding for studies and research in Germany.</li><li><strong>Global Talent Visa Programs:</strong> Countries like Australia and Canada have visa programs for skilled workers.</li><li><strong>Employer-Sponsored Programs:</strong> Some multinational companies offer relocation packages.</li><li><strong>Government Initiatives:</strong> Various governments provide programs to attract skilled professionals from abroad.</li><li><strong>Educational Grants:</strong> Scholarships for advanced degrees can enhance your qualifications.</li></ul></div></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>*Disclaimer:</strong> VisaDirect does not offer or guarantee overseas job placements. We do not issue offer letters for jobs abroad under any circumstances. Any such communication claiming to offer jobs or employment letters in our name is unauthorized and should be reported immediately. Please rely only on official communication from VisaDirect for accurate information.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-col-title">About Us</div>
+        <a href="https://www.visadirect.com/aboutus/" class="footer-link">About VisaDirect</a>
+        <a href="https://www.yaxisfoundation.org/" class="footer-link">Corporate Responsibility</a>
+        <a href="https://www.visadirect.com/careers/" class="footer-link">Careers</a>
+        <a href="https://www.visadirect.com/testimonials-reviews-success-stories/" class="footer-link">VisaDirect Reviews</a>
+        <a href="https://jobs.visadirect.com/sitemap/" class="footer-link">Site Map</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Testimonials</div>
+        <a href="https://www.visadirect.com/testimonials-reviews-success-stories/" class="footer-link">Success Videos</a>
+        <a href="https://www.visadirect.com/customer-reviews/" class="footer-link">Customer Reviews</a>
+        <a href="https://www.visadirect.com/reviews/" class="footer-link">Social Reviews</a>
+        <a href="https://www.visadirect.com/visa-success-stories/" class="footer-link">Our Success</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Blogs</div>
+        <a href="https://www.visadirect.com/news/" class="footer-link">Immigration News</a>
+        <a href="https://www.visadirect.com/blog/" class="footer-link">Immigration Blog</a>
+        <a href="https://www.visadirect.com/overseas-jobs/" class="footer-link">Overseas Jobs</a>
+        <a href="https://www.visadirect.com/web-stories/" class="footer-link">Visa Stories</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Indian Languages</div>
+        <a href="https://hi.visadirect.com/" class="footer-link">Hindi</a>
+        <a href="https://ta.visadirect.com/" class="footer-link">Tamil</a>
+        <a href="https://gu.visadirect.com/" class="footer-link">Gujarati</a>
+        <a href="https://te.visadirect.com/" class="footer-link">Telugu</a>
+        <a href="https://mr.visadirect.com/" class="footer-link">Marathi</a>
+        <a href="https://kn.visadirect.com/" class="footer-link">Kannada</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Foreign Languages</div>
+        <a href="https://ar.visadirect.com/" class="footer-link">Arabic</a>
+        <a href="https://fr.visadirect.com/" class="footer-link">French</a>
+        <a href="https://zh-cn.visadirect.com/" class="footer-link">Chinese</a>
+        <a href="https://de.visadirect.com/" class="footer-link">German</a>
+        <a href="https://ko.visadirect.com/" class="footer-link">Korean</a>
+        <a href="https://uk.visadirect.com/" class="footer-link">Ukrainian</a>
+        <a href="https://it.visadirect.com/" class="footer-link">Italian</a>
+      </div>
+    </div>
+
+    <!-- CONTACT US -->
+    <div class="footer-contact-section">
+      <div class="footer-col-title" style="margin-bottom:28px;">Contact Us</div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-flag"><span style="font-size:1.4rem;">🇮🇳</span><span class="contact-country">India</span></div>
+          <a href="tel:+917670800000">+91 7670 80 000</a>
+          <a href="/cdn-cgi/l/email-protection#d4bdbab2bb94adf9b5acbda7fab7bbb9"><span class="__cf_email__" data-cfemail="c4adaaa2ab84bde9a5bcadb7eaa7aba9">[email&#160;protected]</span></a>
+          <a href="https://www.visadirect.com">www.visadirect.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-flag"><span style="font-size:1.4rem;">🇦🇺</span><span class="contact-country">Australia</span></div>
+          <a href="tel:+61399394818">+61 399394818</a>
+          <a href="/cdn-cgi/l/email-protection#660713151214070a0f07261f4b071e0f154805090b"><span class="__cf_email__" data-cfemail="523327212620333e3b33122b7f332a3b217c313d3f">[email&#160;protected]</span></a>
+          <a href="https://www.visadirect.com.au">www.visadirect.com.au</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-flag"><span style="font-size:1.4rem;">🇦🇪</span><span class="contact-country">UAE</span></div>
+          <a href="tel:+971042839000">+971 042839000</a>
+          <a href="/cdn-cgi/l/email-protection#7d19081f1c143d04501c05140e531e1210"><span class="__cf_email__" data-cfemail="77130215161e370e5a160f1e045914181a">[email&#160;protected]</span></a>
+          <a href="https://www.visadirect.ae">www.visadirect.ae</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-flag"><span style="font-size:1.4rem;">🇬🇧</span><span class="contact-country">UK</span></div>
+          <a href="tel:+441263226009">+44 1263226009</a>
+          <a href="/cdn-cgi/l/email-protection#3950575f567940145841504a175a56174c52"><span class="__cf_email__" data-cfemail="157c7b737a556c38746d7c663b767a3b607e">[email&#160;protected]</span></a>
+          <a href="https://www.visadirect.uk">www.visadirect.uk</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-flag"><span style="font-size:1.4rem;">🇨🇦</span><span class="contact-country">Canada</span></div>
+          <a href="tel:+12362432213">+1 236 243 2213</a>
+          <a href="/cdn-cgi/l/email-protection#533a3d353c132a7e322b3a207d3032"><span class="__cf_email__" data-cfemail="4e272028210e37632f36273d602d2f">[email&#160;protected]</span></a>
+          <a href="https://www.visadirect.ca">www.visadirect.ca</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 VisaDirect, All rights reserved</p>
+      <div class="footer-legal">
+        <a href="https://www.visadirect.com/refund-policy/">Refund Policy</a>
+        <a href="https://www.visadirect.com/terms-conditions/">Terms &amp; Conditions</a>
+        <a href="https://www.visadirect.com/anti-fraud-policy/">Anti Fraud Policy</a>
+        <a href="https://www.visadirect.com/privacy-policy/">Privacy Policy</a>
+        <a href="https://jobs.visadirect.com/sitemap.xml/">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2 class="modal-title">Log in to VisaDirect Job Site</h2>
+    <p class="modal-sub">Welcome back! Sign in to continue.</p>
+    <div class="social-login">
+      <a href="https://jobs.visadirect.com/users/auth/linkedin" class="social-btn">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"/> LinkedIn
+      </a>
+      <a href="https://jobs.visadirect.com/users/auth/google_oauth2?prompt=consent&provider=google_oauth2" class="social-btn">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"/> Google
+      </a>
+    </div>
+    <div class="or-divider">or Login with Email</div>
+    <label class="modal-label">Email Address</label>
+    <input type="email" class="modal-input" placeholder="rahul@example.com"/>
+    <label class="modal-label">Password</label>
+    <input type="password" class="modal-input" placeholder="••••••••"/>
+    <button class="modal-btn">Log In</button>
+    <div class="modal-footer-text">Don't have an account? <a href="#" onclick="closeModal('login');openModal('signup');return false;">Create an account</a></div>
+    <div class="modal-help">Need some help? Talk to us at +91 7670800001</div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-backdrop" id="signupModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    <h2 class="modal-title">Sign up to VisaDirect Job Site</h2>
+    <p class="modal-sub">Create your free account today.</p>
+    <div class="social-login">
+      <a href="https://jobs.visadirect.com/users/auth/linkedin" class="social-btn">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"/> LinkedIn
+      </a>
+      <a href="https://jobs.visadirect.com/users/auth/google_oauth2?prompt=consent&provider=google_oauth2" class="social-btn">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"/> Google
+      </a>
+    </div>
+    <div class="or-divider">or Sign up with Email</div>
+    <label class="modal-label">Full Name</label>
+    <input type="text" class="modal-input" placeholder="Rahul Sharma"/>
+    <label class="modal-label">Email Address</label>
+    <input type="email" class="modal-input" placeholder="rahul@example.com"/>
+    <label class="modal-label">Phone Number</label>
+    <input type="tel" class="modal-input" placeholder="+91 98765 43210"/>
+    <button class="modal-btn">Sign Up</button>
+    <div class="modal-footer-text">Already have an account? <a href="#" onclick="closeModal('signup');openModal('login');return false;">Log in here</a></div>
+    <div class="modal-help">Need some help? Talk to us at +91 7670800001</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function toggleFaq(btn){
+  var item=btn.closest('.faq-item');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+  if(!isOpen)item.classList.add('open');
+}
+
+function openModal(type){
+  document.getElementById(type+'Modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(type){
+  document.getElementById(type+'Modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-backdrop').forEach(function(m){
+  m.addEventListener('click',function(e){
+    if(e.target===m){m.classList.remove('open');document.body.style.overflow='';}
+  });
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-backdrop.open').forEach(function(m){m.classList.remove('open');document.body.style.overflow='';});
+  }
+});
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3500);
+}
+
+document.getElementById('menuBtn').addEventListener('click',function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="login-state.js"></script>
+</body>
+</html>

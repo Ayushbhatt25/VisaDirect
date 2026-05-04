@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Check Eligibility — VisaDirect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d1f3c;
+    --ink2: #0e2447;
+    --navy: #0d1f3c;
+    --teal: #1a7a6e;
+    --teal2: #22a896;
+    --gold: #f5a100;
+    --gold2: #ffb830;
+    --cream: #eef2f8;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.07);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;}
+
+  /* TOPBAR */
+  .topbar{background:rgba(13,31,60,0.97);border-bottom:1px solid var(--border);padding:9px 0;backdrop-filter:blur(16px);position:relative;z-index:200;}
+  .topbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;}
+  .topbar-links{display:flex;align-items:center;gap:24px;}
+  .topbar-link{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.5);font-size:0.72rem;text-decoration:none;transition:color 0.2s;}
+  .topbar-link:hover{color:var(--gold2);}
+  .topbar-link svg{width:13px;height:13px;flex-shrink:0;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
+  .btn-login{font-size:0.72rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;padding:6px 14px;border:1px solid rgba(255,255,255,0.12);border-radius:40px;}
+  .btn-login:hover{color:var(--gold2);border-color:rgba(245,161,0,0.3);}
+  .btn-check{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-size:0.72rem;font-weight:700;padding:7px 18px;border-radius:40px;text-decoration:none;transition:all 0.2s;}
+  .btn-check:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,161,0,0.4);}
+
+  /* NAVBAR */
+  .navbar{position:sticky;top:0;z-index:100;background:rgba(14,36,71,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+  .navbar-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{display:flex;align-items:center;text-decoration:none;}
+  .logo span{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:white;letter-spacing:-0.02em;}
+  .nav-links{display:flex;align-items:center;gap:20px;}
+  .nav-link{font-size:0.78rem;font-weight:500;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;}
+  .nav-link:hover{color:var(--gold2);}
+  .nav-link.active{color:var(--gold2);}
+  .nav-link.highlight{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);padding:7px 18px;border-radius:40px;font-weight:700;}
+  .nav-link.highlight:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,161,0,0.35);color:var(--ink);}
+  .menu-btn{display:none;background:rgba(255,255,255,0.07);border:none;border-radius:8px;padding:8px;cursor:pointer;color:white;}
+  .mobile-menu{display:none;background:rgba(14,36,71,0.98);border-top:1px solid var(--border);padding:16px 40px 24px;}
+  .mobile-menu.open{display:block;}
+  .mobile-menu a{display:block;padding:12px 0;color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .mobile-menu a:hover{color:var(--gold2);}
+
+  /* BREADCRUMB */
+  .breadcrumb{background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.05);padding:10px 0;}
+  .breadcrumb-inner{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:8px;}
+  .bc-link{color:rgba(255,255,255,0.35);font-size:0.7rem;text-decoration:none;transition:color 0.2s;}
+  .bc-link:hover{color:var(--gold2);}
+  .bc-sep{color:rgba(255,255,255,0.15);font-size:0.65rem;}
+  .bc-current{color:var(--gold);font-size:0.7rem;font-weight:600;}
+
+  /* HERO */
+  .hero{position:relative;padding:100px 0 80px;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 70% 40%,#0e2d55 0%,#0d1f3c 60%);}
+  .hero-mesh{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .mesh-blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+  .blob-1{width:700px;height:700px;background:radial-gradient(circle,rgba(26,122,110,0.17) 0%,transparent 70%);top:-200px;right:-100px;animation:blobFloat 14s ease-in-out infinite;}
+  .blob-2{width:500px;height:500px;background:radial-gradient(circle,rgba(245,161,0,0.09) 0%,transparent 70%);bottom:-150px;left:-80px;animation:blobFloat 18s ease-in-out infinite reverse;}
+  @keyframes blobFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.04);}}
+  .hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+  .hero-inner{max-width:1320px;margin:0 auto;padding:0 40px;position:relative;z-index:2;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+  .pill-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,161,0,0.09);border:1px solid rgba(245,161,0,0.22);border-radius:100px;padding:6px 16px 6px 10px;margin-bottom:32px;width:fit-content;animation:fadeUp 0.7s ease both;}
+  .pill-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:glow 2s ease-in-out infinite;}
+  @keyframes glow{0%,100%{box-shadow:0 0 6px var(--gold);}50%{box-shadow:0 0 18px var(--gold2);}}
+  .pill-tag span{font-size:0.7rem;font-weight:600;color:var(--gold2);letter-spacing:0.1em;text-transform:uppercase;}
+
+  .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:900;line-height:1.06;letter-spacing:-0.02em;margin-bottom:20px;color:var(--white);animation:fadeUp 0.7s ease 0.1s both;}
+  .hero-h1 .line-gold{background:linear-gradient(135deg,var(--gold),var(--gold2),#ffd070);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-desc{font-size:1rem;line-height:1.8;color:rgba(255,255,255,0.52);max-width:560px;margin-bottom:32px;font-weight:300;animation:fadeUp 0.7s ease 0.2s both;}
+
+  .trust-badges{display:flex;flex-wrap:wrap;gap:10px;animation:fadeUp 0.7s ease 0.3s both;}
+  .badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 16px;font-size:0.75rem;color:rgba(255,255,255,0.65);}
+  .badge-check{color:var(--gold);font-weight:700;}
+
+  /* MARQUEE */
+  .marquee-strip{background:linear-gradient(90deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);padding:14px 0;overflow:hidden;}
+  .marquee-track{display:flex;animation:marquee 30s linear infinite;width:max-content;}
+  .marquee-item{display:flex;align-items:center;gap:14px;padding:0 32px;white-space:nowrap;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.75rem;color:var(--ink);text-transform:uppercase;letter-spacing:0.08em;}
+  .marquee-dot{width:4px;height:4px;border-radius:50%;background:rgba(13,31,60,0.3);}
+  @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* MAIN LAYOUT */
+  .main-layout{max-width:1320px;margin:0 auto;padding:80px 40px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;}
+
+  /* WIZARD CARD */
+  .wizard-card{background:rgba(255,255,255,0.97);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.4);}
+  .wizard-header{padding:32px 36px;background:linear-gradient(135deg,var(--ink),var(--teal));position:relative;overflow:hidden;}
+  .wizard-header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--teal2),var(--gold2));background-size:200% 100%;animation:shimmer 3s linear infinite;}
+  @keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+  .wizard-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .wizard-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:white;}
+  .step-counter{font-size:0.72rem;font-weight:700;color:var(--gold2);background:rgba(245,161,0,0.15);border:1px solid rgba(245,161,0,0.25);border-radius:100px;padding:4px 14px;letter-spacing:0.05em;}
+  .progress-wrap{width:100%;height:6px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;}
+  .progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width 0.5s ease;}
+
+  .wizard-body{padding:36px;}
+  .step-panel{display:none;}
+  .step-panel.active{display:block;animation:fadeUp 0.35s ease both;}
+
+  .step-question{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--ink);margin-bottom:6px;}
+  .step-hint{font-size:0.82rem;color:#94a3b8;margin-bottom:24px;}
+
+  /* OPTION BUTTONS */
+  .opts-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .opts-col{display:flex;flex-direction:column;gap:12px;}
+  .opt-btn{padding:16px 18px;border-radius:14px;border:1.5px solid #e2e8f0;background:white;color:var(--ink);font-family:'Outfit',sans-serif;font-size:0.875rem;font-weight:600;text-align:left;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px;}
+  .opt-btn:hover{border-color:var(--teal);background:rgba(26,122,110,0.04);transform:translateY(-1px);}
+  .opt-btn.selected{background:var(--ink);color:white;border-color:var(--ink);box-shadow:0 8px 24px rgba(13,31,60,0.25);}
+  .opt-btn.selected::after{content:'✓';margin-left:auto;color:var(--gold);font-weight:700;}
+  .opt-btn.span-2{grid-column:span 2;}
+
+  /* RESULT PANEL */
+  .result-center{text-align:center;padding:12px 0 24px;}
+  .score-ring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--ink2));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 12px 40px rgba(13,31,60,0.3);}
+  .score-ring-num{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;color:var(--gold2);}
+  .score-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#94a3b8;margin-bottom:8px;}
+  .result-heading{font-family:'Playfair Display',serif;font-weight:900;font-size:1.8rem;color:var(--ink);margin-bottom:10px;}
+  .result-text{font-size:0.85rem;color:#94a3b8;line-height:1.75;max-width:420px;margin:0 auto 28px;}
+  .breakdown-box{background:#f8fafc;border-radius:16px;padding:20px 24px;text-align:left;margin-bottom:28px;}
+  .breakdown-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .breakdown-row:last-child{margin-bottom:0;}
+  .breakdown-label{font-size:0.72rem;font-weight:600;color:#64748b;width:90px;flex-shrink:0;}
+  .breakdown-bar-wrap{flex:1;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;}
+  .breakdown-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:999px;}
+  .breakdown-score{font-size:0.72rem;font-weight:700;color:var(--ink);width:40px;text-align:right;}
+  .result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+  .btn-expert{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:white;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.875rem;padding:14px 28px;border-radius:14px;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;}
+  .btn-expert:hover{background:linear-gradient(135deg,var(--teal),var(--ink));transform:translateY(-2px);box-shadow:0 10px 28px rgba(13,31,60,0.35);}
+  .btn-restart{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;padding:14px 28px;border-radius:14px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.2s;}
+  .btn-restart:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* WIZARD NAV */
+  .wizard-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid #f1f5f9;}
+  .btn-prev{background:transparent;border:1.5px solid #e2e8f0;color:var(--ink);font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;padding:12px 24px;border-radius:12px;cursor:pointer;transition:all 0.2s;}
+  .btn-prev:hover{border-color:var(--teal);color:var(--teal);}
+  .btn-next{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-family:'Outfit',sans-serif;font-weight:700;font-size:0.875rem;padding:12px 28px;border-radius:12px;border:none;cursor:pointer;transition:all 0.2s;margin-left:auto;display:flex;align-items:center;gap:8px;}
+  .btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,161,0,0.4);}
+
+  /* SIDEBAR */
+  .sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:88px;}
+  .sidebar-card{background:rgba(255,255,255,0.97);border-radius:20px;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.08);}
+  .sidebar-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:16px;}
+  .live-score-ring{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--ink2));display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 8px 24px rgba(13,31,60,0.25);}
+  .live-score-num{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--gold2);}
+  .live-score-label{text-align:center;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;margin-bottom:14px;}
+  .score-track{width:100%;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:6px;}
+  .score-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:999px;transition:width 0.5s ease;}
+  .score-range{display:flex;justify-content:space-between;font-size:0.65rem;color:#94a3b8;}
+  .why-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+  .why-item:last-child{margin-bottom:0;}
+  .why-check{color:var(--gold);font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:1px;}
+  .why-text{font-size:0.78rem;color:#64748b;line-height:1.55;}
+  .calc-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;transition:all 0.18s;border:1px solid transparent;}
+  .calc-link:hover{background:rgba(26,122,110,0.06);border-color:rgba(26,122,110,0.15);}
+  .calc-flag{font-size:1.1rem;}
+  .calc-label{font-size:0.78rem;font-weight:500;color:var(--ink);transition:color 0.2s;}
+  .calc-link:hover .calc-label{color:var(--teal);}
+  .expert-card{border-radius:20px;padding:24px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--teal),#0d4f47);}
+  .expert-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,255,255,0.07);pointer-events:none;}
+  .expert-card-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:white;margin-bottom:8px;}
+  .expert-card-sub{font-size:0.78rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:16px;}
+  .expert-link{display:flex;align-items:center;gap:8px;color:var(--gold2);font-weight:600;font-size:0.85rem;text-decoration:none;transition:color 0.2s;}
+  .expert-link:hover{color:white;}
+
+  /* INFO SECTION */
+  .info-section{padding:110px 0;background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);}
+  .section-inner{max-width:1320px;margin:0 auto;padding:0 40px;}
+  .section-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border-radius:100px;padding:6px 16px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.5);margin-bottom:14px;}
+  .eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:white;margin-bottom:52px;line-height:1.1;letter-spacing:-0.02em;}
+  .section-title span{color:var(--gold);}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .info-card{border-radius:20px;padding:32px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);transition:all 0.3s;position:relative;overflow:hidden;}
+  .info-card:hover{transform:translateY(-6px);border-color:rgba(26,122,110,0.3);background:rgba(255,255,255,0.06);}
+  .info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));opacity:0;transition:opacity 0.3s;}
+  .info-card:hover::before{opacity:1;}
+  .info-card.gold-tint{background:rgba(245,161,0,0.06);border-color:rgba(245,161,0,0.15);}
+  .info-icon{font-size:2rem;margin-bottom:18px;}
+  .info-card-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:white;margin-bottom:10px;}
+  .info-card-text{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.75;}
+
+  /* FOOTER */
+  .footer{padding:70px 0 0;background:#060e1c;border-top:1px solid rgba(255,255,255,0.05);}
+  .footer-inner{max-width:1320px;margin:0 auto;padding:0 40px;}
+  .footer-top{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;}
+  .footer-brand-name{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;color:white;letter-spacing:-0.02em;}
+  .footer-links-row{display:flex;flex-wrap:wrap;gap:28px;}
+  .footer-link{font-size:0.82rem;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s;}
+  .footer-link:hover{color:var(--gold2);}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap;}
+  .footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2);}
+  .footer-legal{display:flex;gap:24px;}
+  .footer-legal a{font-size:0.7rem;color:rgba(255,255,255,0.22);text-decoration:none;transition:color 0.2s;}
+  .footer-legal a:hover{color:var(--gold2);}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:28px;right:28px;background:var(--ink2);color:white;padding:14px 20px;border-radius:14px;font-size:0.84rem;font-family:'Outfit',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,0.4);transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:9999;pointer-events:none;border-left:4px solid var(--gold);max-width:340px;display:flex;align-items:center;gap:12px;}
+  #toast.show{transform:translateY(0);opacity:1;}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity 0.65s ease,transform 0.65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:0.12s;}
+  .reveal-delay-2{transition-delay:0.24s;}
+
+  @media(max-width:1100px){
+    .main-layout{grid-template-columns:1fr;gap:32px;}
+    .sidebar{position:static;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+    .opts-grid-2{grid-template-columns:1fr;}
+    .opt-btn.span-2{grid-column:span 1;}
+  }
+  @media(max-width:520px){
+    .hero-inner,.main-layout,.section-inner,.footer-inner{padding-left:22px;padding-right:22px;}
+    .hero-h1{font-size:2rem;}
+    .wizard-body{padding:22px;}
+    .wizard-header{padding:22px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="tel:7670800000" class="topbar-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        7670 800 000
+      </a>
+      <span style="color:rgba(255,255,255,0.1)">|</span>
+      <a href="https://api.whatsapp.com/send/?phone=918802219999" class="topbar-link">
+        <svg fill="#25d366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 18.88a9.92 9.92 0 01-4.798-1.243l-3.441.904.922-3.366A9.862 9.862 0 012.1 11.971C2.1 6.48 6.54 2.04 12.029 2.04c5.49 0 9.93 4.44 9.93 9.93s-4.44 9.91-9.93 9.91z"/></svg>
+        +91 880 221 9999
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="contactus.html" class="btn-check">Contact Us →</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo"><span>VisaDirect</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="migrate.html" class="nav-link">Migrate</a>
+      <a href="student.html" class="nav-link">Student Visa</a>
+      <a href="visa.html" class="nav-link">Visa Services</a>
+      <a href="coaching.html" class="nav-link">Coaching</a>
+      <a href="eligibility.html" class="nav-link active">Eligibility Check</a>
+      <a href="aboutus.html" class="nav-link">About Us</a>
+      <a href="contactus.html" class="nav-link highlight">Contact Us</a>
+    </div>
+    <button class="menu-btn" id="menuBtn">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="migrate.html">Migrate</a>
+    <a href="student.html">Student Visa</a>
+    <a href="visa.html">Visa Services</a>
+    <a href="coaching.html">Coaching</a>
+    <a href="eligibility.html">Eligibility Check</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contactus.html">Contact Us</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html" class="bc-link">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-current">Eligibility Check</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="pill-tag"><div class="pill-dot"></div><span>Free &amp; Instant</span></div>
+    <h1 class="hero-h1">Hi, Welcome to Your<br/><span class="line-gold">Free Eligibility</span> Check</h1>
+    <p class="hero-desc">Check your immigration eligibility in minutes. Get your score instantly with expert tips to improve your chances.</p>
+    <div class="trust-badges">
+      <div class="badge"><span class="badge-check">✓</span> 100% Free</div>
+      <div class="badge"><span class="badge-check">✓</span> Instant Results</div>
+      <div class="badge"><span class="badge-check">✓</span> Expert Tips Included</div>
+      <div class="badge"><span class="badge-check">✓</span> No Commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Australia PR</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Canada Express Entry</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UK Skilled Worker</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Germany EU Blue Card</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>USA H-1B Visa</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>New Zealand PR</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>IELTS Coaching</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>PTE Training</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Australia PR</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Canada Express Entry</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UK Skilled Worker</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Germany EU Blue Card</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>USA H-1B Visa</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>New Zealand PR</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>IELTS Coaching</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>PTE Training</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- WIZARD -->
+  <div class="wizard-card">
+    <div class="wizard-header">
+      <div class="wizard-header-row">
+        <div class="wizard-title">Check Your Eligibility</div>
+        <div class="step-counter" id="step-counter">Step 1 of 6</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:16.6%"></div>
+      </div>
+    </div>
+
+    <div class="wizard-body">
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step-1">
+        <div class="step-question">What is your goal?</div>
+        <div class="step-hint">Help us understand your goal so we can recommend the right solution.</div>
+        <div class="opts-grid-2">
+          <button class="opt-btn" onclick="selectOpt(this,'goal','Immigration')">🌍 Immigration / PR</button>
+          <button class="opt-btn" onclick="selectOpt(this,'goal','Work Visa')">💼 Work Visa</button>
+          <button class="opt-btn" onclick="selectOpt(this,'goal','Study Abroad')">🎓 Study Abroad</button>
+          <button class="opt-btn" onclick="selectOpt(this,'goal','Visitor Visa')">✈️ Visitor Visa</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2">
+        <div class="step-question">Which country do you prefer?</div>
+        <div class="step-hint">Select your preferred destination country.</div>
+        <div class="opts-grid-2">
+          <button class="opt-btn" onclick="selectOpt(this,'country','Canada')">🇨🇦 Canada</button>
+          <button class="opt-btn" onclick="selectOpt(this,'country','Australia')">🇦🇺 Australia</button>
+          <button class="opt-btn" onclick="selectOpt(this,'country','UK')">🇬🇧 United Kingdom</button>
+          <button class="opt-btn" onclick="selectOpt(this,'country','Germany')">🇩🇪 Germany</button>
+          <button class="opt-btn" onclick="selectOpt(this,'country','USA')">🇺🇸 USA</button>
+          <button class="opt-btn" onclick="selectOpt(this,'country','Other')">🌐 Other</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step-3">
+        <div class="step-question">What is your highest education?</div>
+        <div class="step-hint">Your education level significantly impacts your points score.</div>
+        <div class="opts-col">
+          <button class="opt-btn" onclick="selectOpt(this,'edu','PhD / Doctorate')">🎓 PhD / Doctorate</button>
+          <button class="opt-btn" onclick="selectOpt(this,'edu','Masters Degree')">📜 Masters Degree</button>
+          <button class="opt-btn" onclick="selectOpt(this,'edu','Bachelor Degree')">🏫 Bachelor Degree</button>
+          <button class="opt-btn" onclick="selectOpt(this,'edu','Diploma / Certificate')">📋 Diploma / Certificate</button>
+          <button class="opt-btn" onclick="selectOpt(this,'edu','High School')">🏛️ High School</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" id="step-4">
+        <div class="step-question">How many years of work experience?</div>
+        <div class="step-hint">Skilled work experience is one of the most important factors.</div>
+        <div class="opts-grid-2">
+          <button class="opt-btn" onclick="selectOpt(this,'exp','Less than 1 year')">⏱️ Less than 1 year</button>
+          <button class="opt-btn" onclick="selectOpt(this,'exp','1–3 years')">📅 1–3 years</button>
+          <button class="opt-btn" onclick="selectOpt(this,'exp','3–5 years')">📅 3–5 years</button>
+          <button class="opt-btn" onclick="selectOpt(this,'exp','5+ years')">⭐ 5+ years</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-panel" id="step-5">
+        <div class="step-question">What is your English proficiency?</div>
+        <div class="step-hint">Language test scores play a key role in immigration points.</div>
+        <div class="opts-col">
+          <button class="opt-btn" onclick="selectOpt(this,'lang','Excellent (IELTS 8+)')">🏆 Excellent (IELTS 8+ / PTE 79+)</button>
+          <button class="opt-btn" onclick="selectOpt(this,'lang','Good (IELTS 7)')">✅ Good (IELTS 7 / PTE 65)</button>
+          <button class="opt-btn" onclick="selectOpt(this,'lang','Average (IELTS 6)')">📊 Average (IELTS 6 / PTE 50)</button>
+          <button class="opt-btn" onclick="selectOpt(this,'lang','Not yet tested')">❓ Not yet tested</button>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-panel" id="step-6">
+        <div class="step-question">Your age range?</div>
+        <div class="step-hint">Age is a factor in most points-based immigration systems.</div>
+        <div class="opts-grid-2">
+          <button class="opt-btn" onclick="selectOpt(this,'age','18–24')">🌱 18–24</button>
+          <button class="opt-btn" onclick="selectOpt(this,'age','25–32')">⭐ 25–32</button>
+          <button class="opt-btn" onclick="selectOpt(this,'age','33–39')">📅 33–39</button>
+          <button class="opt-btn" onclick="selectOpt(this,'age','40–44')">📅 40–44</button>
+          <button class="opt-btn span-2" onclick="selectOpt(this,'age','45+')">⏳ 45 and above</button>
+        </div>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div class="step-panel" id="step-result">
+        <div class="result-center">
+          <div class="score-ring"><div class="score-ring-num" id="score-circle">--</div></div>
+          <div class="score-label">Your Eligibility Score</div>
+          <div class="result-heading" id="result-heading">Calculating...</div>
+          <p class="result-text" id="result-text">Based on your answers, here is your profile assessment.</p>
+          <div class="breakdown-box" id="result-breakdown"></div>
+          <div class="result-actions">
+            <button class="btn-expert" onclick="showToast('Our expert will call you shortly!')">Talk to an Expert</button>
+            <button class="btn-restart" onclick="restartWizard()">Start Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="wizard-nav" id="wizard-nav">
+        <button class="btn-prev" onclick="prevStep()" id="btn-prev" style="display:none">← Back</button>
+        <button class="btn-next" onclick="nextStep()" id="btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Live Score Card -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">Your Score Card</div>
+      <div class="live-score-ring"><div class="live-score-num" id="sidebar-score">0</div></div>
+      <div class="live-score-label">Live eligibility score</div>
+      <div class="score-track"><div class="score-fill" id="score-bar" style="width:0%"></div></div>
+      <div class="score-range"><span>0</span><span>100</span></div>
+    </div>
+
+    <!-- Why Check Eligibility -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">Why Check Eligibility?</div>
+      <div class="why-item"><span class="why-check">✓</span><span class="why-text">Check your eligibility for FREE</span></div>
+      <div class="why-item"><span class="why-check">✓</span><span class="why-text">Get your score instantly</span></div>
+      <div class="why-item"><span class="why-check">✓</span><span class="why-text">Easy steps to follow</span></div>
+      <div class="why-item"><span class="why-check">✓</span><span class="why-text">Expert tips to improve your score</span></div>
+      <div class="why-item"><span class="why-check">✓</span><span class="why-text">Immediate assistance by VisaDirect professionals</span></div>
+    </div>
+
+    <!-- Points Calculators -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">Points Calculators</div>
+      <a href="#" class="calc-link"><span class="calc-flag">🇬🇧</span><span class="calc-label">UK Points Calculator</span></a>
+      <a href="#" class="calc-link"><span class="calc-flag">🇦🇺</span><span class="calc-label">Australia Points Calculator</span></a>
+      <a href="#" class="calc-link"><span class="calc-flag">🇨🇦</span><span class="calc-label">Canada Points Calculator</span></a>
+      <a href="#" class="calc-link"><span class="calc-flag">🇩🇪</span><span class="calc-label">Germany Points Calculator</span></a>
+      <a href="#" class="calc-link"><span class="calc-flag">🍁</span><span class="calc-label">Quebec Points Calculator</span></a>
+    </div>
+
+    <!-- Talk to Expert -->
+    <div class="expert-card">
+      <div class="expert-card-title">Talk to an Expert</div>
+      <div class="expert-card-sub">Get personalised guidance from our immigration specialists.</div>
+      <a href="tel:+917670800000" class="expert-link">📞 +91 7670 800 000</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- INFO SECTION -->
+<section class="info-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-dot"></div>How It Works</div>
+      <h2 class="section-title">The VisaDirect <span>Eligibility Evaluation</span></h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <div class="info-icon">📊</div>
+        <div class="info-card-title">Score Card</div>
+        <div class="info-card-text">Get a detailed score card showing your points against each eligibility criterion for your target country.</div>
+      </div>
+      <div class="info-card gold-tint reveal reveal-delay-1">
+        <div class="info-icon">🌐</div>
+        <div class="info-card-title">Country Profile</div>
+        <div class="info-card-text">Understand the immigration pathways, requirements, and opportunities available in your chosen country.</div>
+      </div>
+      <div class="info-card reveal reveal-delay-2">
+        <div class="info-icon">💰</div>
+        <div class="info-card-title">Cost &amp; Time Estimate</div>
+        <div class="info-card-text">Get a clear estimate of the cost and time involved in the immigration process so you know what to expect.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-name">VisaDirect</div>
+      <div class="footer-links-row">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="migrate.html" class="footer-link">Migrate</a>
+        <a href="visa.html" class="footer-link">Visa Services</a>
+        <a href="coaching.html" class="footer-link">Coaching</a>
+        <a href="aboutus.html" class="footer-link">About Us</a>
+        <a href="contactus.html" class="footer-link">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 VisaDirect. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+  var currentStep = 1;
+  var totalSteps = 6;
+  var answers = {};
+  var scores = { goal:0, country:0, edu:0, exp:0, lang:0, age:0 };
+
+  function selectOpt(btn, key, val) {
+    var parent = btn.parentElement;
+    parent.querySelectorAll('.opt-btn').forEach(function(b){ b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    answers[key] = val;
+    var scoreMap = {
+      goal:    {'Immigration':15,'Work Visa':12,'Study Abroad':10,'Visitor Visa':8},
+      country: {'Canada':15,'Australia':15,'UK':14,'Germany':13,'USA':12,'Other':8},
+      edu:     {'PhD / Doctorate':20,'Masters Degree':17,'Bachelor Degree':14,'Diploma / Certificate':10,'High School':6},
+      exp:     {'5+ years':20,'3–5 years':16,'1–3 years':11,'Less than 1 year':5},
+      lang:    {'Excellent (IELTS 8+)':20,'Good (IELTS 7)':16,'Average (IELTS 6)':10,'Not yet tested':4},
+      age:     {'25–32':20,'18–24':16,'33–39':14,'40–44':10,'45+':5}
+    };
+    if (scoreMap[key] && scoreMap[key][val] !== undefined) scores[key] = scoreMap[key][val];
+    updateLiveScore();
+  }
+
+  function totalScore() {
+    return Object.values(scores).reduce(function(a,b){return a+b;},0);
+  }
+
+  function updateLiveScore() {
+    var s = totalScore();
+    document.getElementById('sidebar-score').textContent = s;
+    document.getElementById('score-bar').style.width = Math.min(s,100) + '%';
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step-panel').forEach(function(p){ p.classList.remove('active'); });
+    var panel = n > totalSteps ? document.getElementById('step-result') : document.getElementById('step-' + n);
+    panel.classList.add('active');
+    var pct = (n / totalSteps) * 100;
+    document.getElementById('progress-bar').style.width = Math.min(pct,100) + '%';
+    document.getElementById('step-counter').textContent = n > totalSteps ? 'Complete!' : 'Step ' + n + ' of ' + totalSteps;
+    document.getElementById('btn-prev').style.display = n > 1 ? 'block' : 'none';
+    var navEl = document.getElementById('wizard-nav');
+    if (n > totalSteps) { navEl.style.display = 'none'; showResult(); }
+    else { navEl.style.display = 'flex'; }
+  }
+
+  function nextStep() { if (currentStep <= totalSteps) { currentStep++; showStep(currentStep); } }
+  function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+  function showResult() {
+    var s = totalScore();
+    document.getElementById('score-circle').textContent = s;
+    var heading, text;
+    if (s >= 80)      { heading = '🎉 Excellent Profile!';   text = 'You have a strong profile with high chances of visa approval. Our experts can fast-track your application.'; }
+    else if (s >= 60) { heading = '👍 Good Profile';          text = 'Your profile is promising. With a few improvements, you can significantly boost your approval chances.'; }
+    else if (s >= 40) { heading = '📈 Moderate Profile';      text = 'Your profile needs some improvement. Our consultants can help you identify and address the gaps.'; }
+    else              { heading = '💡 Needs Improvement';     text = 'Do not worry — our experts can guide you through the steps to strengthen your profile for immigration.'; }
+    document.getElementById('result-heading').textContent = heading;
+    document.getElementById('result-text').textContent = text;
+
+    var breakdown = document.getElementById('result-breakdown');
+    var labels = {goal:'Goal',country:'Country',edu:'Education',exp:'Experience',lang:'Language',age:'Age'};
+    var maxes  = {goal:15,country:15,edu:20,exp:20,lang:20,age:20};
+    breakdown.innerHTML = Object.keys(scores).map(function(k){
+      var sc = scores[k], mx = maxes[k];
+      return '<div class="breakdown-row">'
+        + '<span class="breakdown-label">' + labels[k] + '</span>'
+        + '<div class="breakdown-bar-wrap"><div class="breakdown-bar" style="width:' + Math.round((sc/mx)*100) + '%"></div></div>'
+        + '<span class="breakdown-score">' + sc + '/' + mx + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  function restartWizard() {
+    currentStep = 1;
+    answers = {};
+    scores = {goal:0,country:0,edu:0,exp:0,lang:0,age:0};
+    document.querySelectorAll('.opt-btn').forEach(function(b){ b.classList.remove('selected'); });
+    updateLiveScore();
+    showStep(1);
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3500);
+  }
+
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+<script src="login-state.js"></script>
+</body>
+</html>
